@@ -1,0 +1,29 @@
+services:
+
+  vote:
+    build: ./vote              # шлях до папки з Dockerfile
+    ports:
+      - "8080:80"            # хост:контейнер — на якому порту vote слухає всередині?
+
+  result:
+    build: ./result
+    ports:
+      - "8081:4000"            # те саме для result
+
+  worker:
+    build: ./worker
+    # портів немає: worker сам ходить до redis і db
+
+  redis:
+    image: redis:8-alpine   # готовий офіційний образ
+
+  db:
+    image: postgres:18-alpine
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    volumes:
+      - db-data:/var/lib/postgresql          # куди всередині контейнера Postgres пише дані
+
+volumes:
+  db-data:                     # іменований volume, Docker створить його сам
