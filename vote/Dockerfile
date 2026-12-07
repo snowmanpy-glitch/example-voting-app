@@ -6,10 +6,10 @@ WORKDIR /app
 
 # Dependencies first: this layer is rebuilt only when requirements.txt changes
 COPY requirements.txt .
-RUN pip install --no-cache-dir -r requirements.txt
+RUN pip install --no-cache-dir -r requirements.txt \
+    && useradd --create-home --uid 10001 appuser
 
-RUN useradd --create-home --uid 10001 appuser
-USER appuser
+USER 10001
 # Application code
 COPY . .
 
