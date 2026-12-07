@@ -1,5 +1,8 @@
 # Base image: official Python 3.13, slim variant (Debian without extra packages)
 FROM python:3.13-slim
+RUN apt-get update \
+ && apt-get upgrade -y --no-install-recommends \
+ && rm -rf /var/lib/apt/lists/*
 
 # Working directory inside the container
 WORKDIR /app
@@ -7,6 +10,7 @@ WORKDIR /app
 # Dependencies first: this layer is rebuilt only when requirements.txt changes
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt \
+    && pip uninstall -y pip \
     && useradd --create-home --uid 10001 appuser
 
 USER 10001
