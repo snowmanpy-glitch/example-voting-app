@@ -1,13 +1,24 @@
 name: CI
 on: [push]
 jobs:
-  build:
-    runs-on: ubuntu-latest
-    strategy:
-      matrix:
-        service: [vote, result, worker]
-    steps:
-      - uses: actions/checkout@v6
+    lint:
+        runs-on: ubuntu-latest
+        strategy:
+            matrix:
+                service: [vote, result, worker]
+        steps:
+        - uses: actions/checkout@v6
+        - uses: hadolint/hadolint-action@v3.1.0
+          with:
+            dockerfile: ${{ matrix.service }}/Dockerfile
 
-      - name: Build ${{ matrix.service }} service
-        run: docker build -t voting-${{ matrix.service }}:ci ./${{ matrix.service }}
+    build:
+        runs-on: ubuntu-latest
+        strategy:
+            matrix:
+                service: [vote, result, worker]
+        steps:
+        - uses: actions/checkout@v6
+
+        - name: Build ${{ matrix.service }} service
+          run: docker build -t voting-${{ matrix.service }}:ci ./${{ matrix.service }}

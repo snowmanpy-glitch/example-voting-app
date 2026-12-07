@@ -49,7 +49,7 @@ services:
       POSTGRES_USER: postgres
       POSTGRES_PASSWORD: postgres
     volumes:
-      - db-data:/var/lib/postgresql    # куди всередині контейнера Postgres пише дані
+      - db-data:/var/lib/postgresql          # куди всередині контейнера Postgres пише дані
     networks:
       - backend
     healthcheck:
