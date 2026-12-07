@@ -1,8 +1,13 @@
 name: CI
 on: [push]
 jobs:
-  Explore-GitHub-Actions:
+  build:
     runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        service: [vote, result, worker]
     steps:
-    -   name: hello
-        run: echo "Hello, world!"
+      - uses: actions/checkout@v6
+
+      - name: Build ${{ matrix.service }} service
+        run: docker build -t voting-${{ matrix.service }}:ci ./${{ matrix.service }}
