@@ -7,7 +7,7 @@ WORKDIR /app
 # Dependencies first: this layer is rebuilt only when package.json changes
 COPY package*.json .
 RUN npm ci
-USER node
+USER 1000
 # Application code
 COPY . .
 
