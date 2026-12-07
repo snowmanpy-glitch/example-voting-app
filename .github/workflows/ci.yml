@@ -22,3 +22,10 @@ jobs:
 
         - name: Build ${{ matrix.service }} service
           run: docker build -t voting-${{ matrix.service }}:ci ./${{ matrix.service }}
+        - name: Scan ${{ matrix.service }} image
+          uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
+          with:
+            image-ref: voting-${{ matrix.service }}:ci
+            severity: HIGH,CRITICAL
+            ignore-unfixed: true
+            exit-code: '1'
