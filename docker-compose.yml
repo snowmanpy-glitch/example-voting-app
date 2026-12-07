@@ -1,31 +1,47 @@
 services:
 
   vote:
-    build: ./vote              # шлях до папки з Dockerfile
+    build: ./vote              
     ports:
-      - "8080:80"            # хост:контейнер — на якому порту vote слухає всередині?
+      - "8080:80"          
     networks:
       - frontend
       - backend
+    depends_on:
+      redis:
+        condition: service_healthy
 
   result:
     build: ./result
     ports:
-      - "8081:4000"            # те саме для result
+      - "8081:4000"           
     networks:
       - frontend
       - backend
+    depends_on:
+      db:
+        condition: service_healthy
 
   worker:
     build: ./worker
-    # портів немає: worker сам ходить до redis і db
     networks:
       - backend
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
 
   redis:
-    image: redis:8-alpine   # готовий офіційний образ
+    image: redis:8-alpine   
     networks:
       - backend
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s       # як часто перевіряти
+      timeout: 3s        # скільки чекати відповіді
+      retries: 5         # скільки невдач поспіль, щоб вважати unhealthy
+      start_period: 10s  # пільговий час на старт, невдачі в цей період не рахуються
 
   db:
     image: postgres:18-alpine
@@ -33,12 +49,18 @@ services:
       POSTGRES_USER: postgres
       POSTGRES_PASSWORD: postgres
     volumes:
-      - db-data:/var/lib/postgresql          # куди всередині контейнера Postgres пише дані
+      - db-data:/var/lib/postgresql    # куди всередині контейнера Postgres пише дані
     networks:
       - backend
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "postgres"]
+      interval: 5s       # як часто перевіряти
+      timeout: 3s        # скільки чекати відповіді
+      retries: 5         # скільки невдач поспіль, щоб вважати unhealthy
+      start_period: 10s  
 
 volumes:
-  db-data:                     # іменований volume, Docker створить його сам
+  db-data:                    
 
 networks:
   frontend:
