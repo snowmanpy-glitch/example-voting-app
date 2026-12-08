@@ -53,3 +53,33 @@ jobs:
             docker tag voting-${{ matrix.service }}:ci $IMAGE:latest
             docker push $IMAGE:${{ github.sha }}
             docker push $IMAGE:latest
+    smoke:
+        needs: lint
+        runs-on: ubuntu-latest
+        steps:
+        - uses: actions/checkout@v7
+        - name: Start the stack
+          run: docker compose up -d --build --wait
+
+        - name: Check pages respond
+          run: |
+            curl -fsS -o /dev/null http://localhost:8080
+            curl -fsS -o /dev/null http://localhost:8081
+
+        - name: Cast a vote and check it reaches the database
+          run: |
+            curl -fsS -o /dev/null -X POST -d "vote=a" http://localhost:8080
+            for i in $(seq 1 30); do
+                count=$(docker compose exec -T db psql -U postgres -tAc "SELECT COUNT(*) FROM votes" 2>/dev/null || true)
+                if [ "${count:-0}" -ge 1 ]; then echo "Vote stored"; exit 0; fi
+                sleep 2
+            done
+            echo "Vote did not reach the database"; exit 1
+
+        - name: Show logs on failure
+          if: failure()
+          run: docker compose logs
+
+        - name: Stop the stack
+          if: always()
+          run: docker compose down -v
