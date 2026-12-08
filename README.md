@@ -5,7 +5,7 @@ used as a training ground for learning DevOps.
 
 The application code is kept as-is. All upstream infrastructure (Dockerfiles, compose files,
 Swarm stack, Kubernetes manifests, CI workflows, healthcheck scripts) was removed on purpose:
-everything is being rebuilt from scratch, stage by stage.
+everything is being rebuilt from scratch, stage by stage. 
 
 ## Services
 
