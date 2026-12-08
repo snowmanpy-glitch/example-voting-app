@@ -7,7 +7,7 @@ COPY . .
 RUN dotnet publish -c Release -o /app --no-restore
 
 # Етап 2: запуск (маленький образ тільки з runtime)
-FROM mcr.microsoft.com/dotnet/runtime:10.0
+FROM mcr.microsoft.com/dotnet/runtime:11.0
 WORKDIR /app
 COPY --from=build /app .
 USER 1654
