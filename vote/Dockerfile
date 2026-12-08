@@ -1,5 +1,5 @@
 # Base image: official Python 3.13, slim variant (Debian without extra packages)
-FROM python:3.13-slim
+FROM python:3.15-slim
 RUN apt-get update \
  && apt-get upgrade -y --no-install-recommends \
  && rm -rf /var/lib/apt/lists/*
