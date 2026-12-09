@@ -8,6 +8,9 @@ RUN dotnet publish -c Release -o /app --no-restore
 
 # Етап 2: запуск (маленький образ тільки з runtime)
 FROM mcr.microsoft.com/dotnet/runtime:10.0
+RUN apt-get update \
+ && apt-get upgrade -y --no-install-recommends \
+ && rm -rf /var/lib/apt/lists/*
 WORKDIR /app
 COPY --from=build /app .
 USER 1654
