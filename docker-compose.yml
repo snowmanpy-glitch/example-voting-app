@@ -1,4 +1,16 @@
 services:
+  cloudflared:
+      image: cloudflare/cloudflared:2026.10.3
+      profiles: ["tunnel"]
+      command: tunnel --no-autoupdate --protocol http2 run
+      environment:
+      - TUNNEL_TOKEN=${TUNNEL_TOKEN}
+      networks:
+      - frontend
+      depends_on:
+      - vote
+      - result
+      restart: unless-stopped
 
   vote:
     build: ./vote              
