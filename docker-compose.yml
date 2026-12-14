@@ -22,7 +22,7 @@ services:
     depends_on:
       redis:
         condition: service_healthy
-
+    restart: unless-stopped
   result:
     build: ./result
     ports:
@@ -33,6 +33,7 @@ services:
     depends_on:
       db:
         condition: service_healthy
+    restart: unless-stopped
 
   worker:
     build: ./worker
@@ -43,7 +44,7 @@ services:
         condition: service_healthy
       redis:
         condition: service_healthy
-
+    restart: unless-stopped
   redis:
     image: redis:8-alpine   
     networks:
@@ -70,7 +71,7 @@ services:
       timeout: 3s        # скільки чекати відповіді
       retries: 5         # скільки невдач поспіль, щоб вважати unhealthy
       start_period: 10s  
-
+    restart: unless-stopped
 volumes:
   db-data:                    
 
