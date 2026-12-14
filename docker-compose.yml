@@ -55,7 +55,7 @@ services:
       timeout: 3s        # скільки чекати відповіді
       retries: 5         # скільки невдач поспіль, щоб вважати unhealthy
       start_period: 10s  # пільговий час на старт, невдачі в цей період не рахуються
-
+    restart: unless-stopped
   db:
     image: postgres:18-alpine
     environment:
