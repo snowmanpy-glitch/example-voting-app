@@ -1,0 +1,10 @@
+# Прод: готові образи з GHCR замість локальної збірки
+services:
+  vote:
+    image: ghcr.io/snowmanpy-glitch/voting-vote:${IMAGE_TAG:-latest}
+    ports: !reset []
+  result:
+    image: ghcr.io/snowmanpy-glitch/voting-result:${IMAGE_TAG:-latest}
+    ports: !reset []
+  worker:
+    image: ghcr.io/snowmanpy-glitch/voting-worker:${IMAGE_TAG:-latest}
