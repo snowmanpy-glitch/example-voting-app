@@ -1,0 +1,7 @@
+[Unit]
+Description=Postgres backup for voting app
+
+[Service]
+Type=oneshot
+User=snow
+ExecStart=/home/snow/example-voting-app/deploy/backup.sh
