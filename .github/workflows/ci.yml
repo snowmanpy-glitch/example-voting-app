@@ -53,6 +53,7 @@ jobs:
             docker tag voting-${{ matrix.service }}:ci $IMAGE:latest
             docker push $IMAGE:${{ github.sha }}
             docker push $IMAGE:latest
+            
     smoke:
         needs: lint
         runs-on: ubuntu-latest
@@ -83,3 +84,13 @@ jobs:
         - name: Stop the stack
           if: always()
           run: docker compose down -v
+
+    deploy:
+        needs: [build, smoke]
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        permissions:
+            contents: read
+            id-token: write
+        uses: ./.github/workflows/deploy.yml
+        with:
+            sha: ${{ github.sha }}
